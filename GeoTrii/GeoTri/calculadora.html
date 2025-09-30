@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoTri - Calculadora de Triângulos</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .calculadora-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            padding-top: 100px
+        }
+
+        .calculadora-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid #26acc5;
+        }
+
+        .calculadora-tipo {
+            margin-bottom: 2rem;
+        }
+
+        .calculadora-tipo h3 {
+            color: #1a1a1a;
+            font-family: 'Righteous', cursive;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .tipo-botoes {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tipo-btn {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Sarala', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .tipo-btn:hover {
+            background: #e9ecef;
+            border-color: #26acc5;
+        }
+
+        .tipo-btn.active {
+            background: #26acc5;
+            color: white;
+            border-color: #26acc5;
+        }
+
+        .campos-entrada {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo-grupo label {
+            margin-bottom: 0.5rem;
+            font-family: 'Sarala', sans-serif;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .campo-grupo input {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Sarala', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .campo-grupo input:focus {
+            outline: none;
+            border-color: #26acc5;
+            box-shadow: 0 0 0 3px rgba(38, 172, 197, 0.1);
+        }
+
+        .botoes-calculo {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-calcular {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #26acc5 0%, #1e9cb5 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Righteous', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-calcular:hover {
+            background: linear-gradient(135deg, #1e9cb5 0%, #1889a0 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(38, 172, 197, 0.3);
+        }
+
+        .btn-limpar {
+            padding: 1rem 2rem;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Sarala', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-limpar:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .resultado {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #26acc5;
+            display: none;
+        }
+
+        .resultado.mostrar {
+            display: block;
+        }
+
+        .resultado h4 {
+            color: #1a1a1a;
+            font-family: 'Righteous', cursive;
+            margin-bottom: 1rem;
+        }
+
+        .resultado p {
+            font-family: 'Sarala', sans-serif;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .valor-resultado {
+            font-weight: bold;
+            color: #eb408e;
+            font-size: 1.2rem;
+        }
+
+        .erro {
+            color: #dc3545;
+            font-family: 'Sarala', sans-serif;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .erro.mostrar {
+            display: block;
+        }
+
+        .info-calculadora {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border-left: 4px solid #eb408e;
+        }
+
+        .info-calculadora h4 {
+            color: #1a1a1a;
+            font-family: 'Righteous', cursive;
+            margin-bottom: 1rem;
+        }
+
+        .info-calculadora p {
+            font-family: 'Sarala', sans-serif;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .calculadora-container {
+                padding: 0 1rem;
+            }
+            
+            .calculadora-card {
+                padding: 1.5rem;
+            }
+            
+            .tipo-botoes {
+                flex-direction: column;
+            }
+            
+            .botoes-calculo {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <img class="cabecalho-imagem" src="./imagem/logo.png" alt="Logo GeoTri">
+        <nav class="cabecalho-menu">
+            <a class="cabecalho-menu-item" href="index.html">Página Inicial</a>
+            <a class="cabecalho-menu-item" href="index.html#o-que-sao">O que são triângulos?</a>
+            <a class="cabecalho-menu-item" href="index.html#classificacao-lados">Classificação</a>
+            <a class="cabecalho-menu-item" href="index.html#formulas">Fórmulas</a>
+            <a class="cabecalho-menu-item" href="index.html#form">Feedback</a>
+            <a class="cabecalho-menu-item" href="calculadora.html" style="color: #1e9cb5">Calculadora</a>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <section class="conteudo-principal">
+            <div class="conteudo-principal-escrito">
+                <h1 class="conteudo-principal-escrito-titulo">
+                    <span class="g">C</span>
+                    <span class="e">a</span>
+                    <span class="o">l</span>
+                    <span class="t">c</span>
+                    <span class="r">u</span>
+                    <span class="i">l</span>
+                    <span class="g">a</span>
+                    <span class="e">d</span>
+                    <span class="o">o</span>
+                    <span class="t">r</span>
+                    <span class="r">a</span>
+                </h1>
+                <h2 class="conteudo-principal-escrito-subtitulo">Calcule área, perímetro e ângulos de triângulos facilmente.</h2>
+            </div>
+            <img class="conteudo-principal-imagem" src="./imagem/fundo.png" alt="Calculadora GeoTri">
+        </section>
+
+        <div class="calculadora-container">
+            <div class="calculadora-card">
+                <div class="calculadora-tipo">
+                    <h3>Selecione o Tipo de Cálculo</h3>
+                    <div class="tipo-botoes">
+                        <button class="tipo-btn active" data-tipo="perimetro">Perímetro</button>
+                        <button class="tipo-btn" data-tipo="area">Área</button>
+                        <button class="tipo-btn" data-tipo="angulos">Ângulos Internos</button>
+                    </div>
+                </div>
+
+                <div class="campos-entrada" id="campos-perimetro">
+                    <h4>Calcular Perímetro</h4>
+                    <p>Informe os três lados do triângulo:</p>
+                    <div class="campo-grupo">
+                        <label for="ladoA">Lado A:</label>
+                        <input type="number" id="ladoA" placeholder="Ex: 5" step="0.1" min="0.1">
+                        <div class="erro" id="erro-ladoA"></div>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="ladoB">Lado B:</label>
+                        <input type="number" id="ladoB" placeholder="Ex: 6" step="0.1" min="0.1">
+                        <div class="erro" id="erro-ladoB"></div>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="ladoC">Lado C:</label>
+                        <input type="number" id="ladoC" placeholder="Ex: 7" step="0.1" min="0.1">
+                        <div class="erro" id="erro-ladoC"></div>
+                    </div>
+                </div>
+
+                <div class="campos-entrada" id="campos-area" style="display: none;">
+                    <h4>Calcular Área</h4>
+                    <p>Escolha o método de cálculo:</p>
+                    <div class="tipo-botoes">
+                        <button class="tipo-btn active" data-metodo="base-altura">Base e Altura</button>
+                        <button class="tipo-btn" data-metodo="heron">Fórmula de Heron</button>
+                    </div>
+                    
+                    <div id="campos-base-altura">
+                        <div class="campo-grupo">
+                            <label for="base">Base:</label>
+                            <input type="number" id="base" placeholder="Ex: 10" step="0.1" min="0.1">
+                            <div class="erro" id="erro-base"></div>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="altura">Altura:</label>
+                            <input type="number" id="altura" placeholder="Ex: 5" step="0.1" min="0.1">
+                            <div class="erro" id="erro-altura"></div>
+                        </div>
+                    </div>
+
+                    <div id="campos-heron" style="display: none;">
+                        <div class="campo-grupo">
+                            <label for="ladoA-area">Lado A:</label>
+                            <input type="number" id="ladoA-area" placeholder="Ex: 5" step="0.1" min="0.1">
+                            <div class="erro" id="erro-ladoA-area"></div>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="ladoB-area">Lado B:</label>
+                            <input type="number" id="ladoB-area" placeholder="Ex: 6" step="0.1" min="0.1">
+                            <div class="erro" id="erro-ladoB-area"></div>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="ladoC-area">Lado C:</label>
+                            <input type="number" id="ladoC-area" placeholder="Ex: 7" step="0.1" min="0.1">
+                            <div class="erro" id="erro-ladoC-area"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campos-entrada" id="campos-angulos" style="display: none;">
+                    <h4>Calcular Ângulos Internos</h4>
+                    <p>Informe dois ângulos para calcular o terceiro:</p>
+                    <div class="campo-grupo">
+                        <label for="angulo1">Ângulo 1 (graus):</label>
+                        <input type="number" id="angulo1" placeholder="Ex: 50" step="0.1" min="0.1" max="179.9">
+                        <div class="erro" id="erro-angulo1"></div>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="angulo2">Ângulo 2 (graus):</label>
+                        <input type="number" id="angulo2" placeholder="Ex: 60" step="0.1" min="0.1" max="179.9">
+                        <div class="erro" id="erro-angulo2"></div>
+                    </div>
+                </div>
+
+                <div class="botoes-calculo">
+                    <button class="btn-calcular" id="btn-calcular">Calcular</button>
+                    <button class="btn-limpar" id="btn-limpar">Limpar</button>
+                </div>
+
+                <div class="resultado" id="resultado">
+                    <h4>Resultado</h4>
+                    <p id="texto-resultado"></p>
+                </div>
+            </div>
+
+            <div class="info-calculadora">
+                <h4> Como usar a calculadora:</h4>
+                <p>• <strong>Perímetro</strong>: Some todos os lados do triângulo (P = a + b + c)</p>
+                <p>• <strong>Área (Base e Altura)</strong>: Use quando conhece a base e altura (A = (b × h) ÷ 2)</p>
+                <p>• <strong>Área (Heron)</strong>: Use quando conhece os três lados (A = √[s(s-a)(s-b)(s-c)])</p>
+                <p>• <strong>Ângulos Internos</strong>: A soma sempre é 180° (α + β + γ = 180°)</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <div class="copyright">
+          <p>&copy; 2025 GeoTri - Todos os direitos reservados</p>
+          <img class="rodape-imagem" src="./imagem/geotri.png" alt="GeoTri Logo">
+      </div>
+      </footer>
+
+    <script>
+
+        const tipoBotoes = document.querySelectorAll('.tipo-btn[data-tipo]');
+        const camposSections = {
+            perimetro: document.getElementById('campos-perimetro'),
+            area: document.getElementById('campos-area'),
+            angulos: document.getElementById('campos-angulos')
+        };
+
+        const metodoBotoes = document.querySelectorAll('.tipo-btn[data-metodo]');
+        const camposMetodos = {
+            'base-altura': document.getElementById('campos-base-altura'),
+            'heron': document.getElementById('campos-heron')
+        };
+
+        const btnCalcular = document.getElementById('btn-calcular');
+        const btnLimpar = document.getElementById('btn-limpar');
+        const resultadoDiv = document.getElementById('resultado');
+        const textoResultado = document.getElementById('texto-resultado');
+
+  
+        let tipoAtual = 'perimetro';
+        let metodoAreaAtual = 'base-altura';
+
+  
+        tipoBotoes.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tipoBotoes.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                tipoAtual = btn.dataset.tipo;
+                
+   
+                Object.values(camposSections).forEach(section => {
+                    section.style.display = 'none';
+                });
+                camposSections[tipoAtual].style.display = 'block';
+            });
+        });
+
+        metodoBotoes.forEach(btn => {
+            btn.addEventListener('click', () => {
+                metodoBotoes.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                metodoAreaAtual = btn.dataset.metodo;
+           
+                Object.values(camposMetodos).forEach(section => {
+                    section.style.display = 'none';
+                });
+                camposMetodos[metodoAreaAtual].style.display = 'block';
+            });
+        });
+
+        btnCalcular.addEventListener('click', calcular);
+        btnLimpar.addEventListener('click', limparCampos);
+
+        function calcular() {
+            limparErros();
+            resultadoDiv.classList.remove('mostrar');
+
+            try {
+                let resultado;
+
+                switch (tipoAtual) {
+                    case 'perimetro':
+                        resultado = calcularPerimetro();
+                        break;
+                    case 'area':
+                        resultado = calcularArea();
+                        break;
+                    case 'angulos':
+                        resultado = calcularAngulos();
+                        break;
+                }
+
+                if (resultado) {
+                    exibirResultado(resultado);
+                }
+            } catch (error) {
+                mostrarErro('geral', error.message);
+            }
+        }
+
+        function calcularPerimetro() {
+            const ladoA = validarNumero('ladoA', 'Lado A');
+            const ladoB = validarNumero('ladoB', 'Lado B');
+            const ladoC = validarNumero('ladoC', 'Lado C');
+
+            validarTriangulo(ladoA, ladoB, ladoC);
+
+            const perimetro = ladoA + ladoB + ladoC;
+            return `O perímetro do triângulo é: <span class="valor-resultado">${perimetro.toFixed(2)} unidades</span>`;
+        }
+
+        function calcularArea() {
+            if (metodoAreaAtual === 'base-altura') {
+                const base = validarNumero('base', 'Base');
+                const altura = validarNumero('altura', 'Altura');
+                
+                const area = (base * altura) / 2;
+                return `A área do triângulo é: <span class="valor-resultado">${area.toFixed(2)} unidades²</span>`;
+            } else {
+                const ladoA = validarNumero('ladoA-area', 'Lado A');
+                const ladoB = validarNumero('ladoB-area', 'Lado B');
+                const ladoC = validarNumero('ladoC-area', 'Lado C');
+
+                validarTriangulo(ladoA, ladoB, ladoC);
+
+                const s = (ladoA + ladoB + ladoC) / 2;
+                const area = Math.sqrt(s * (s - ladoA) * (s - ladoB) * (s - ladoC));
+                
+                return `A área do triângulo é: <span class="valor-resultado">${area.toFixed(2)} unidades²</span>`;
+            }
+        }
+
+        function calcularAngulos() {
+            const angulo1 = validarNumero('angulo1', 'Ângulo 1');
+            const angulo2 = validarNumero('angulo2', 'Ângulo 2');
+
+            if (angulo1 >= 180 || angulo2 >= 180) {
+                throw new Error('Os ângulos devem ser menores que 180°');
+            }
+
+            if (angulo1 + angulo2 >= 180) {
+                throw new Error('A soma dos dois ângulos deve ser menor que 180°');
+            }
+
+            const angulo3 = 180 - (angulo1 + angulo2);
+            return `O terceiro ângulo é: <span class="valor-resultado">${angulo3.toFixed(2)}°</span><br>
+                    Soma total: <span class="valor-resultado">${(angulo1 + angulo2 + angulo3).toFixed(2)}°</span>`;
+        }
+
+        // Funções auxiliares
+        function validarNumero(campoId, nomeCampo) {
+            const input = document.getElementById(campoId);
+            const valor = parseFloat(input.value);
+
+            if (isNaN(valor) || valor <= 0) {
+                mostrarErro(`erro-${campoId}`, `${nomeCampo} deve ser um número maior que zero`);
+                throw new Error(`Erro de validação em ${nomeCampo}`);
+            }
+
+            return valor;
+        }
+
+        function validarTriangulo(a, b, c) {
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                throw new Error('Os lados fornecidos não formam um triângulo válido. A soma de dois lados deve ser maior que o terceiro lado.');
+            }
+        }
+
+        function mostrarErro(campoErroId, mensagem) {
+            const erroDiv = document.getElementById(campoErroId);
+            if (erroDiv) {
+                erroDiv.textContent = mensagem;
+                erroDiv.classList.add('mostrar');
+            }
+        }
+
+        function limparErros() {
+            document.querySelectorAll('.erro').forEach(erro => {
+                erro.classList.remove('mostrar');
+                erro.textContent = '';
+            });
+        }
+
+        function exibirResultado(mensagem) {
+            textoResultado.innerHTML = mensagem;
+            resultadoDiv.classList.add('mostrar');
+            resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function limparCampos() {
+        
+            document.querySelectorAll('input').forEach(input => {
+                input.value = '';
+            });
+            
+            limparErros();
+            resultadoDiv.classList.remove('mostrar');
+            
+            tipoBotoes.forEach(btn => btn.classList.remove('active'));
+            tipoBotoes[0].classList.add('active');
+            tipoAtual = 'perimetro';
+            
+            Object.values(camposSections).forEach(section => {
+                section.style.display = 'none';
+            });
+            camposSections.perimetro.style.display = 'block';
+            
+            metodoBotoes.forEach(btn => btn.classList.remove('active'));
+            metodoBotoes[0].classList.add('active');
+            metodoAreaAtual = 'base-altura';
+            
+            Object.values(camposMetodos).forEach(section => {
+                section.style.display = 'none';
+            });
+            camposMetodos['base-altura'].style.display = 'block';
+        }
+    </script>
+</body>
+</html>
